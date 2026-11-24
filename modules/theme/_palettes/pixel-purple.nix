@@ -3,6 +3,7 @@
 # Exported from noctalia's "pixel-purple-wallpaper" (soft scheme).
 # See catppuccin.nix next to this file for the token cheat sheet.
 {
+  wallpaper = ./wallpapers/pixel_purple_wallpaper.png;
   dark = {
     mPrimary = "#a888c4";
     mOnPrimary = "#1f1b22";

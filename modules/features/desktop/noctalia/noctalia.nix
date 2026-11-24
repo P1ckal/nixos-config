@@ -49,7 +49,7 @@
 
         wallpaper = {
           enabled = true;
-          default.path = ./pixel_purple_wallpaper.png;
+          default.path = config.theme.wallpaper;
         };
 
         widget.clock.format = "%I:%M %p";

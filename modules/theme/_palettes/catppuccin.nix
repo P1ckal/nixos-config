@@ -18,7 +18,8 @@
 #   mShadow                             shadows
 #   mHover / mOnHover                   hover highlight and its text
 #   terminal.*                          ANSI colors, cursor, selection
-{
+{ pkgs, ... }: {
+  wallpaper = pkgs.nixos-artwork.wallpapers.catppuccin-mocha.gnomeFilePath;
   dark = {
     mPrimary = "#cba6f7"; # mauve
     mOnPrimary = "#11111b"; # crust

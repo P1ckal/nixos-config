@@ -60,8 +60,15 @@ let
           readOnly = true;
           description = "The active palette for the active mode.";
         };
+
+        wallpaper = lib.mkOption {
+          type = lib.types.nullOr lib.types.path;
+          default = null;
+          description = "Which wallpaper to use.";
+        };
       };
 
+      config.theme.wallpaper = palettes.${config.theme.name}.wallpaper;
       config.theme.colors = palettes.${config.theme.name}.${config.theme.mode};
     };
 in
