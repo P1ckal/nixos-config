@@ -1,6 +1,7 @@
 { self, ... }: {
   flake.wrappers.helix =
     {
+      pkgs,
       wlib,
       ...
     }:
@@ -43,6 +44,24 @@
             "A-x" = "extend_to_line_bounds";
           };
         };
+      };
+
+      runtimePkgs = [ pkgs.netcat ];
+
+      languages = {
+        language-server.godot = {
+          command = "nc";
+          args = [
+            "127.0.0.1"
+            "6005"
+          ];
+        };
+        language = [
+          {
+            name = "gdscript";
+            language-servers = [ "godot" ];
+          }
+        ];
       };
 
       themes.carbonfox-extra = {
