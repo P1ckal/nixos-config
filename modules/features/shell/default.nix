@@ -6,7 +6,6 @@
       devenv
       hyfetch
       ripgrep
-      yazi
       git
       btop
     ];
@@ -21,6 +20,7 @@
       starship
       lazygit
       git
+      yazi
       zip
       zoxide
     ];
