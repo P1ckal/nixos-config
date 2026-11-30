@@ -46,24 +46,6 @@
         };
       };
 
-      runtimePkgs = [ pkgs.netcat ];
-
-      languages = {
-        language-server.godot = {
-          command = "nc";
-          args = [
-            "127.0.0.1"
-            "6005"
-          ];
-        };
-        language = [
-          {
-            name = "gdscript";
-            language-servers = [ "godot" ];
-          }
-        ];
-      };
-
       themes.carbonfox-extra = {
         inherits = "carbonfox";
 
@@ -96,8 +78,30 @@
     '';
   };
 
-  flake.modules.homeManager.helix = { pkgs, ... }: {
-    home.packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.helix ];
+  flake.nixosModules.helix =
+    {
+      lib,
+      config,
+      pkgs,
+      ...
+    }:
+    let
+      base = self.packages.${pkgs.stdenv.hostPlatform.system}.helix;
+      helix = base.wrap (config.my.helix.modules);
+    in
+    {
+      options.my.helix.modules = lib.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        default = [ ];
+      };
+
+      config = {
+        environment.systemPackages = [ helix ];
+      };
+
+    };
+
+  flake.modules.homeManager.helix = { ... }: {
     home.sessionVariables.EDITOR = "hx";
   };
 }

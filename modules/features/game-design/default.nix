@@ -2,7 +2,6 @@
   # Home side
   flake.modules.homeManager.game-design = {
     imports = with self.modules.homeManager; [
-      godot
       blender
     ];
   };
@@ -10,6 +9,7 @@
   # System side
   flake.nixosModules.game-design = {
     imports = with self.nixosModules; [
+      godot
       forgejo
     ];
     programs.git.lfs.enable = true;

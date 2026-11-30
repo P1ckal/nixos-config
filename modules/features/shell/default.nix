@@ -2,7 +2,6 @@
   # Home side
   flake.modules.homeManager.shell = {
     imports = with self.modules.homeManager; [
-      helix
       starship
       devenv
       hyfetch
@@ -16,6 +15,7 @@
   # System side
   flake.nixosModules.shell = {
     imports = with self.nixosModules; [
+      helix
       direnv
       fish
       starship
