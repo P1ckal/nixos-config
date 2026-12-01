@@ -12,6 +12,7 @@
       hostConfiguration
       hostDisk
       system
+      nix-gc
       laptop
       home-manager
       shell
