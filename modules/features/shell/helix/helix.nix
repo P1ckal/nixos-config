@@ -97,6 +97,7 @@
 
       config = {
         environment.systemPackages = [ helix ];
+        my.fish.modules = [ self.modules.fish.helix ];
       };
 
     };
