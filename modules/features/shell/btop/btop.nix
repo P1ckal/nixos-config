@@ -66,7 +66,26 @@
         '';
       };
     };
-  flake.modules.homeManager.btop = { pkgs, ... }: {
-    home.packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.btop ];
-  };
+
+  flake.nixosModules.btop =
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
+    let
+      base = self.packages.${pkgs.stdenv.hostPlatform.system}.btop;
+      btop = base.wrap (config.my.btop.modules);
+    in
+    {
+      options.my.btop.modules = lib.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        default = [ ];
+      };
+
+      config = {
+        environment.systemPackages = [ btop ];
+      };
+    };
 }

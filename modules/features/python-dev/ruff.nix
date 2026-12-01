@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ self, ... }: {
   flake.wrappers.ruff =
     {
       config,
@@ -31,10 +31,25 @@
 
     };
 
-  flake.nixosModules.ruff = { lib, ... }: {
-    imports = [
-      config.flake.wrappers.ruff.install
-    ];
-    wrappers.ruff.enable = lib.mkDefault true;
-  };
+  flake.nixosModules.ruff =
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
+    let
+      base = self.packages.${pkgs.stdenv.hostPlatform.system}.ruff;
+      ruff = base.wrap (config.my.ruff.modules);
+    in
+    {
+      options.my.ruff.modules = lib.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        default = [ ];
+      };
+
+      config = {
+        environment.systemPackages = [ ruff ];
+      };
+    };
 }

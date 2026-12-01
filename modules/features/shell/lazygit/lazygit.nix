@@ -40,12 +40,14 @@
     shellAliases.lg = "lazygit $argv";
   };
 
-  flake.nixosModules.lazygit = { lib, ... }: {
-    imports = [
-      config.flake.wrappers.lazygit.install
-    ];
-    wrappers.lazygit.enable = lib.mkDefault true;
+  flake.nixosModules.lazygit =
+    { lib, ... }:
+    {
+      imports = [
+        config.flake.wrappers.lazygit.install
+      ];
+      wrappers.lazygit.enable = lib.mkDefault true;
 
-    my.fish.modules = [ self.modules.fish.lazygit ];
-  };
+      my.fish.modules = [ self.modules.fish.lazygit ];
+    };
 }

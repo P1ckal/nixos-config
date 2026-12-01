@@ -67,15 +67,32 @@
         cursor_trail_color = c.mOnSurfaceVariant;
       };
     };
+
   flake.modules.homeManager.kitty =
     {
       lib,
+      config,
       pkgs,
       ...
     }:
+    let
+      base = self.packages.${pkgs.stdenv.hostPlatform.system}.kitty;
+      kitty = base.wrap (config.my.kitty.modules);
+    in
     {
-      home.packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.kitty ];
+      options.my.kitty.modules = lib.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        default = [ ];
+      };
 
-      launcher.entries."Kitty" = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.kitty;
+      config = {
+        launcher.entries."Kitty" = lib.getExe kitty;
+
+        programs.kitty = {
+          enable = true;
+          package = kitty;
+        };
+      };
+
     };
 }

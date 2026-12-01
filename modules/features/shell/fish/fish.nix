@@ -89,6 +89,7 @@
         type = lib.types.listOf lib.types.deferredModule;
         default = [ ];
       };
+
       config = {
         programs.fish = {
           enable = true;

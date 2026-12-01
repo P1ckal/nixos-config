@@ -6,33 +6,39 @@
     settings = { };
   };
 
-  flake.modules.fish.starship =
-    { pkgs, lib, ... }:
+  flake.nixosModules.starship =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
-      starship = self.packages.${pkgs.stdenv.hostPlatform.system}.starship;
+      base = self.packages.${pkgs.stdenv.hostPlatform.system}.starship;
+      starship = base.wrap (config.my.starship.modules);
     in
     {
-      configFile.content = lib.mkAfter ''
-        if status is-interactive
-          ${lib.getExe starship} init fish | source
-        end
-      '';
-    };
-
-  flake.modules.homeManager.starship =
-    { pkgs, ... }:
-    let
-      starship = self.packages.${pkgs.stdenv.hostPlatform.system}.starship;
-    in
-    {
-      programs.starship = {
-        enable = true;
-        package = starship;
-        enableFishIntegration = true;
+      options.my.starship.modules = lib.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        default = [ ];
       };
 
+      config.my.fish.modules = [
+        {
+          # prefix so it gets priority
+          runtimePkgs = [
+            {
+              data = starship;
+              prefix = true;
+            }
+          ];
+
+          configFile.content = lib.mkAfter ''
+            if status is-interactive
+              ${lib.getExe starship} init fish | source
+            end
+          '';
+        }
+      ];
     };
-  flake.nixosModules.starship = { ... }: {
-    my.fish.modules = [ self.modules.fish.starship ];
-  };
 }

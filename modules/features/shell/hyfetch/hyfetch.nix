@@ -24,7 +24,26 @@
       };
     };
 
-  flake.modules.homeManager.hyfetch = { pkgs, ... }: {
-    home.packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.hyfetch ];
-  };
+  flake.nixosModules.hyfetch =
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
+    let
+      base = self.packages.${pkgs.stdenv.hostPlatform.system}.hyfetch;
+      hyfetch = base.wrap (config.my.hyfetch.modules);
+    in
+    {
+      options.my.hyfetch.modules = lib.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        default = [ ];
+      };
+
+      config = {
+        environment.systemPackages = [ hyfetch ];
+      };
+
+    };
 }
