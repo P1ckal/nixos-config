@@ -1,9 +1,8 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   flake.wrappers.yazi =
     {
       config,
-      lib,
       wlib,
       ...
     }:
@@ -11,21 +10,26 @@
       c = config.theme.colors;
       t = c.terminal;
 
-      # Blend two "#rrggbb" colors, amt = how much of b (0..1).
-      # needed since noctalia colors include some blending stuff that i don't have in the basic theme
+      ok = inputs.nix-colorizer;
+
+      # Blend two "#rrggbb" colors in oklch, amt = how much of b (0..1).
+      # Needed since noctalia colors include some blending stuff that isn't in the basic theme.
+      # Same as ok.hex.blend, except the hue comes from whichever color is more
+      # saturated: plain hex.blend lerps the hue angle too, which swings the
+      # hue wildly when mixing a purple surface with a red/pink accent, or an
+      # accent with white (hue of white is arbitrary).
       mix =
         a: b: amt:
         let
-          ch = s: i: lib.fromHexString (builtins.substring i 2 s);
-          hex =
-            n:
-            let
-              s = lib.toLower (lib.toHexString n);
-            in
-            if builtins.stringLength s == 1 then "0${s}" else s;
-          f = i: hex (builtins.floor (ch a i * (1.0 - amt) + ch b i * amt));
+          A = ok.hex.to.oklch a;
+          B = ok.hex.to.oklch b;
         in
-        "#${f 1}${f 3}${f 5}";
+        ok.oklch.to.hex {
+          L = (1.0 - amt) * A.L + amt * B.L;
+          C = (1.0 - amt) * A.C + amt * B.C;
+          h = if A.C >= B.C then A.h else B.h;
+          a = 1.0;
+        };
 
       tertiaryDim = mix c.mSurface c.mTertiary 0.3;
       tertiaryLight = mix c.mTertiary "#ffffff" 0.3;

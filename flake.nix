@@ -15,6 +15,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nix-colorizer = {
+      url = "github:nutsalhan87/nix-colorizer";
+    };
+
     nix-sweep = {
       url = "github:jzbor/nix-sweep";
       inputs.nixpkgs.follows = "nixpkgs";
