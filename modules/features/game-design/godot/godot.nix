@@ -19,7 +19,6 @@
     home-manager.sharedModules = [ self.modules.homeManager.godot ];
     my.helix.modules = [
       self.modules.helix.godot
-
     ];
   };
 

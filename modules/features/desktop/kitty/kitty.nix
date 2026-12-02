@@ -87,11 +87,7 @@
 
       config = {
         launcher.entries."Kitty" = lib.getExe kitty;
-
-        programs.kitty = {
-          enable = true;
-          package = kitty;
-        };
+        home.packages = [ kitty ];
       };
 
     };
