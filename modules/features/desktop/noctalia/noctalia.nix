@@ -39,11 +39,6 @@
               "gtk4"
               "qt"
             ];
-            community_ids = [
-              "zen-browser"
-              "yazi"
-            ];
-
           };
         };
 
