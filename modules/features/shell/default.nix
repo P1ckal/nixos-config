@@ -2,7 +2,6 @@
   # Home side
   flake.modules.homeManager.shell = {
     imports = with self.modules.homeManager; [
-      devenv
       ripgrep
       git
     ];
@@ -13,6 +12,7 @@
     imports = with self.nixosModules; [
       btop
       helix
+      devenv
       direnv
       fish
       hyfetch

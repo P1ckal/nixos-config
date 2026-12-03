@@ -4,7 +4,9 @@
   };
 
   flake.nixosModules.steam = {
-    programs.steam.enable = true;
+    programs.steam = {
+      enable = true;
+    };
     home-manager.sharedModules = [ self.modules.homeManager.steam ];
   };
 }
