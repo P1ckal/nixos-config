@@ -26,8 +26,6 @@
                   direnv
                   ripgrep
                   fd
-                  eza
-                  bat
                   fzf
                 ])
               ))

@@ -32,14 +32,6 @@
           # required naming convention for the wrapper
           custom_palette = "custom";
           mode = config.theme.mode;
-
-          templates = {
-            builtin_ids = [
-              "gtk3"
-              "gtk4"
-              "qt"
-            ];
-          };
         };
 
         wallpaper = {

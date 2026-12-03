@@ -1,11 +1,11 @@
 { ... }: {
-  flake.nixosModules.kmscon = { pkgs, ... }: {
+  flake.nixosModules.kmscon = { ... }: {
     services.kmscon = {
       enable = true;
-      hwRender = true;
 
       config = {
         font-size = 16;
+        hwaccel = true;
       };
     };
   };

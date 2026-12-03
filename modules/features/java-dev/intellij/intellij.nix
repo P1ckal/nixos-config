@@ -5,13 +5,12 @@
       pkgs,
       ...
     }:
+    let
+      intellij = pkgs.intellij-idea;
+    in
     {
-      launcher.entries."IntelliJ Idea" = lib.getExe pkgs.jetbrains.idea;
+      launcher.entries."IntelliJ Idea" = lib.getExe intellij;
 
-      home.packages = [ pkgs.jetbrains.idea ];
-      # xdg.configFile."kickoff" = {
-      #   source = ./config;
-      #   recursive = true;
-      # };
+      home.packages = [ intellij ];
     };
 }
