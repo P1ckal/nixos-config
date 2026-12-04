@@ -64,9 +64,6 @@
             };
           };
         };
-
-        # Set kernel to latest available version
-        kernelPackages = pkgs.linuxPackages_latest;
       };
     };
 }

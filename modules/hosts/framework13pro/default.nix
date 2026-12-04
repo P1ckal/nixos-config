@@ -12,6 +12,7 @@
       hostConfiguration
       hostDisk
       system
+      cachyos-kernel
       nix-gc
       laptop
       home-manager
@@ -29,6 +30,8 @@
       tailscale
 
       {
+        my.kernel.cachyosVariant = "linuxPackages-cachyos-bore-lto-x86_64-v3";
+
         theme.name = "pixel-purple";
         my.niri.modules = [
           {
