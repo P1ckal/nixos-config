@@ -1,9 +1,12 @@
-{self, ...}: {
-  flake.nixosModules.laptop = {...}: let
-    modules = with self.nixosModules; [
-      tlp
-    ];
-  in {
-    imports = modules;
-  };
+{ self, ... }: {
+  flake.nixosModules.laptop =
+    { ... }:
+    let
+      modules = with self.nixosModules; [
+        watt
+      ];
+    in
+    {
+      imports = modules;
+    };
 }

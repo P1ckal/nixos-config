@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.tlp = { pkgs, ... }: {
+  flake.nixosModules.tlp = { ... }: {
     services.tlp = {
       enable = true;
       settings = {
