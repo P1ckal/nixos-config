@@ -3,7 +3,7 @@
     { ... }:
     let
       modules = with self.nixosModules; [
-        watt
+        tlp
       ];
     in
     {
