@@ -10,5 +10,9 @@
       pkgs.nil
       pkgs.nixd
     ];
+    languages.language-server.nil = {
+      command = "nil";
+      config.nil.nix.flake.autoArchive = true;
+    };
   };
 }
