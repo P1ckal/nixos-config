@@ -6,7 +6,7 @@
       enable = true;
 
       settings = {
-
+        SKIP_MODULE_UPDATE = true;
       };
     };
   };
