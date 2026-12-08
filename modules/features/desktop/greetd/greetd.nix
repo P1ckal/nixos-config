@@ -10,7 +10,6 @@
       c = config.theme.colors;
       t = c.terminal;
       toml = pkgs.formats.toml { };
-
       hex = color: builtins.substring 1 6 color;
 
       # Override vt colors so we can have a better colored tuigreet.
@@ -66,10 +65,16 @@
 
         remember = {
           username = true;
+          session = true;
         };
 
         session = {
-          command = "niri-session";
+          sessions_dirs = [
+            "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions"
+          ];
+          xsessions_dirs = [
+            "${config.services.displayManager.sessionData.desktops}/share/xsessions"
+          ];
         };
 
         background = {
@@ -112,6 +117,7 @@
         ${lib.getExe' pkgs.ncurses "clear"}
         exit $status
       '';
+
     in
     {
       services.greetd = {

@@ -42,7 +42,7 @@
         overview = {
           backdrop-color = "${c.mSurface}";
         };
-        
+
         layout = {
           gaps = 4;
           center-focused-column = "never";
