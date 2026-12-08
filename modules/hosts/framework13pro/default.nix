@@ -18,6 +18,7 @@
       home-manager
       shell
       desktop
+      niri
       tofi
       zen-browser
       discord
@@ -39,9 +40,18 @@
             settings.outputs."eDP-1" = {
               mode = "2880x1920@120";
               scale = 1.5;
+              variable-refresh-rate = _: { };
             };
           }
         ];
+        # my.umbriel.modules = [
+        #   {
+        #     settings.output."DP-1" = {
+        #       mode = "2880x1920@120";
+        #       scale = 1.5;
+        #     };
+        #   }
+        # ];
         my.fish.modules = [
           {
             shellAliases.rebuild = "sudo nixos-rebuild switch --flake ~/nixos#framework13pro $argv";

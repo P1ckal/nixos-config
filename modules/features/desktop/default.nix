@@ -12,7 +12,6 @@
   # System side: only niri has a NixOS half
   flake.nixosModules.desktop = {
     imports = with self.nixosModules; [
-      niri
       greetd
     ];
     home-manager.sharedModules = [ self.modules.homeManager.desktop ];

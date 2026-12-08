@@ -1,0 +1,135 @@
+{ self, inputs, ... }: {
+  flake.wrappers.umbriel =
+    {
+      pkgs,
+      wlib,
+      ...
+    }:
+    {
+      imports = [
+        wlib.wrapperModules.umbriel
+        self.modules.generic.theme
+      ];
+      package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # enableConfigValidation = true;
+
+      settings = {
+        input = {
+          touchpad = {
+            natural_scroll = true;
+          };
+          cursor = {
+            follows_focus = true;
+          };
+        };
+        keybinds = {
+          "Mod+Space" = "workspace-set-layout toggle";
+
+          "Mod+Return" = "spawn kitty";
+
+          "Mod+Grave" = "spawn launcher";
+          "Mod+Escape" = "overview-toggle";
+          "Mod+Delete" = "spawn noctalia msg session lock";
+
+          "Mod+Q" = "window-close";
+
+          "Mod+Left" = "window-focus-left";
+          "Mod+Down" = "window-focus-or-workspace-down";
+          "Mod+Up" = "window-focus-or-workspace-up";
+          "Mod+Right" = "window-focus-right";
+          "Mod+H" = "window-focus-left";
+          "Mod+J" = "window-focus-down";
+          "Mod+K" = "window-focus-up";
+          "Mod+L" = "window-focus-right";
+          "Mod+Shift+Left" = "column-move-left";
+          "Mod+Shift+Down" = "window-move-or-workspace-down";
+          "Mod+Shift+Up" = "window-move-or-workspace-up";
+          "Mod+Shift+Right" = "column-move-right";
+          "Mod+Shift+H" = "column-move-left";
+          "Mod+Shift+J" = "window-move-or-workspace-down";
+          "Mod+Shift+K" = "window-move-or-workspace-up";
+          "Mod+Shift+L" = "column-move-right";
+
+          "XF86AudioRaiseVolume" = {
+            allow_when_locked = true;
+            action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
+          };
+          "XF86AudioLowerVolume" = {
+            allow_when_locked = true;
+            action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+          };
+          "XF86AudioMute" = {
+            allow_when_locked = true;
+            action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+          };
+          "XF86AudioMicMute" = {
+            allow_when_locked = true;
+            action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+          };
+          "XF86AudioPlay" = {
+            allow_when_locked = true;
+            action = "spawn noctalia msg media toggle";
+          };
+          "XF86AudioPrev" = {
+            allow_when_locked = true;
+            action = "spawn noctalia msg media previous";
+          };
+          "XF86AudioNext" = {
+            allow_when_locked = true;
+            action = "spawn noctalia msg media next";
+          };
+
+          "XF86MonBrightnessUp" = {
+            allow_when_locked = true;
+            action = "spawn noctalia msg brightness-up";
+          };
+          "XF86MonBrightnessDown" = {
+            allow_when_locked = true;
+            action = "spawn noctalia msg brightness-down";
+          };
+
+          "Mod+Comma" = "window-consume-or-expel-left";
+          "Mod+Period" = "window-consume-or-expel-right";
+          "Mod+F" = "window-toggle-fullscreen";
+          "Mod+Shift+F" = "window-toggle-maximize-to-edges";
+
+          "Mod+Minus" = "window-modify-primary-extent -0.15";
+          "Mod+Equal" = "window-modify-primary-extent +0.15";
+          "Mod+Shift+Minus" = "window-modify-secondary-extent -0.15";
+          "Mod+Shift+Equal" = "window-modify-secondary-extent +0.15";
+          "Mod+0" = "window-set-primary-extent 0.5";
+          "Mod+Shift+0" = "window-set-secondary-extent 0.5";
+
+          "Print" = "spawn noctalia msg screenshot-region --no-save-to-file";
+          "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen --no-save-to-file";
+          "Alt+Print" = "spawn noctalia msg screenshot-annotate --no-save-to-file";
+          "Mod+Print" = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
+        };
+      };
+    };
+
+  flake.nixosModules.umbriel =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      base = self.packages.${pkgs.stdenv.hostPlatform.system}.umbriel;
+      umbriel = base.wrap (config.my.umbriel.modules);
+    in
+    {
+      options.my.umbriel.modules = lib.mkOption {
+        type = lib.types.listOf lib.types.deferredModule;
+        default = [ ];
+      };
+
+      config = {
+        programs.umbriel = {
+          enable = true;
+          package = umbriel;
+        };
+      };
+    };
+}
