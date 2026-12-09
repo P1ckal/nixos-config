@@ -3,6 +3,7 @@
   flake.wrappers.niri =
     {
       config,
+      pkgs,
       wlib,
       lib,
       ...
@@ -15,6 +16,8 @@
         wlib.wrapperModules.niri
         self.modules.generic.theme
       ];
+
+      runtimePkgs = [ pkgs.xwayland-satellite ];
 
       settings = lib.mapAttrsRecursive (_: lib.mkDefault) {
         input = {
@@ -385,7 +388,6 @@
           enable = true;
           package = niri;
         };
-        environment.systemPackages = with pkgs; [ xwayland-satellite ];
       };
     };
 }
