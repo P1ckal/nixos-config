@@ -34,11 +34,6 @@
           };
         };
 
-        cursor = {
-          xcursor-theme = "default";
-          xcursor-size = 48;
-        };
-
         overview = {
           backdrop-color = "${c.mSurface}";
         };
