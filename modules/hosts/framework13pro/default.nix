@@ -19,6 +19,7 @@
       shell
       desktop
       niri
+      umbriel
       tofi
       zen-browser
       discord
@@ -44,14 +45,16 @@
             };
           }
         ];
-        # my.umbriel.modules = [
-        #   {
-        #     settings.output."DP-1" = {
-        #       mode = "2880x1920@120";
-        #       scale = 1.5;
-        #     };
-        #   }
-        # ];
+        my.umbriel.modules = [
+          {
+            settings.output."eDP-1" = {
+              mode = "2880x1920@120";
+              scale = 1.5;
+              vrr = "always";
+            };
+          }
+        ];
+
         my.fish.modules = [
           {
             shellAliases.rebuild = "sudo nixos-rebuild switch --flake ~/nixos#framework13pro $argv";
