@@ -2,7 +2,6 @@
   # Home side: everything the user gets for the desktop
   flake.modules.homeManager.desktop = {
     imports = with self.modules.homeManager; [
-      cursor
       kitty
       noctalia
       clipboard
@@ -13,6 +12,7 @@
   # System side: only niri has a NixOS half
   flake.nixosModules.desktop = {
     imports = with self.nixosModules; [
+      cursor
       greetd
     ];
     home-manager.sharedModules = [ self.modules.homeManager.desktop ];

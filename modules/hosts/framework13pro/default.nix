@@ -9,10 +9,10 @@
   flake.nixosConfigurations.framework13pro = inputs.nixpkgs.lib.nixosSystem {
     # Define modules to import
     modules = with self.nixosModules; [
+      # Install modules
       hostConfiguration
       hostDisk
       system
-      cachyos-kernel
       nix-gc
       laptop
       home-manager
@@ -30,6 +30,10 @@
       game-design
       python-dev
       tailscale
+
+      # Config modules
+      cachyos-kernel
+      catppuccin-pink-cursor
 
       {
         my.kernel.cachyosVariant = "linuxPackages-cachyos-bore-lto-x86_64-v3";
