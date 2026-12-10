@@ -1,10 +1,15 @@
 { self, inputs, ... }: {
   flake.wrappers.umbriel =
     {
+      config,
       pkgs,
       wlib,
       ...
     }:
+    let
+      c = config.theme.colors;
+      t = c.terminal;
+    in
     {
       imports = [
         wlib.wrapperModules.umbriel
@@ -22,6 +27,73 @@
             follows_focus = true;
           };
         };
+
+        appearance = {
+          border_width = 2;
+          corner_radius = 8;
+        };
+
+        layout = {
+          gap = 4;
+        };
+
+        colors = {
+          background = "${c.mSurfaceVariant}FF";
+          text_primary = "${t.normal.white}FF";
+          text_muted = "${c.mOnSurfaceVariant}FF";
+          accent_primary = "${c.mPrimary}FF";
+          accent_secondary = "${c.mSecondary}FF";
+          warning = "${c.mSecondary}FF";
+          error = "${c.mError}FF";
+          insert_hint = "${c.mSecondary}FF";
+          backdrop = "${c.mSurfaceVariant}FF";
+
+          border = {
+            focused = "${c.mPrimary}FF";
+            unfocused = "${c.mSurfaceVariant}FF";
+            outer = "${c.mSurface}FF";
+          };
+          overview = {
+            background_tint = "${c.mSurface}88";
+            badge = "${c.mPrimary}FF";
+            workspace_background = "${c.mSurface}FF";
+          };
+          tab_bar = {
+            background = "${c.mSurfaceVariant}FF";
+            text = "${c.mOnSurfaceVariant}FF";
+            active = "${c.mPrimary}FF";
+            active_text = "${c.mOnError}FF";
+            active_unfocused = "${c.mSurfaceVariant}FF";
+            active_unfocused_text = "${t.foreground}FF";
+            urgent = "${c.mError}FF";
+            urgent_text = "${c.mOnError}FF";
+          };
+          title_bar = {
+            background = "${c.mSurfaceVariant}FF";
+            background_unfocused = "${c.mSurface}FF";
+            text = "${t.foreground}FF";
+            text_unfocused = "${c.mOnSurfaceVariant}FF";
+            close = "${c.mError}FF";
+            close_glyph = "${c.mOnError}FF";
+            close_glyph_hover = "${c.mOnError}FF";
+            maximize = "${c.mPrimary}FF";
+            maximize_glyph = "${c.mOnError}FF";
+            maximize_glyph_hover = "${c.mOnError}FF";
+            minimize = "${c.mSecondary}FF";
+            minimize_glyph = "${c.mOnError}FF";
+            minimize_glyph_hover = "${c.mOnError}FF";
+          };
+        };
+        window_rule = [
+          {
+            match = {
+              is_scratchpad = true;
+            };
+            border_color_focused = "${c.mSecondary}FF";
+            border_color_unfocused = "${c.mSurfaceVariant}";
+          }
+        ];
+
         keybinds = {
           "Mod+Space" = "workspace-set-layout toggle";
 
