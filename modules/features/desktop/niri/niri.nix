@@ -299,10 +299,13 @@
           };
 
           "Mod+Shift+Minus" = _: {
-            content.set-window-height = "-10%";
+            content.set-window-height = "-15%";
           };
           "Mod+Shift+Equal" = _: {
-            content.set-window-height = "+10%";
+            content.set-window-height = "+15%";
+          };
+          "Mod+Shift+0" = _: {
+            content.set-window-height = "100%";
           };
 
           "Mod+Shift+Space".toggle-window-floating = _: { };

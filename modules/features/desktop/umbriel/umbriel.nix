@@ -170,7 +170,7 @@
           "Mod+Shift+Minus" = "window-modify-secondary-extent -0.15";
           "Mod+Shift+Equal" = "window-modify-secondary-extent +0.15";
           "Mod+0" = "window-set-primary-extent 0.5";
-          "Mod+Shift+0" = "window-set-secondary-extent 0.5";
+          "Mod+Shift+0" = "window-set-secondary-extent 1.0";
 
           "Print" = "spawn noctalia msg screenshot-region --no-save-to-file";
           "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen --no-save-to-file";
