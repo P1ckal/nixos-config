@@ -16,12 +16,16 @@
         self.modules.generic.theme
       ];
       package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      # enableConfigValidation = true;
 
       settings = {
+        general = {
+          show_cheatsheet = false;
+        };
+
         input = {
           touchpad = {
             natural_scroll = true;
+            disable_while_typing = false;
           };
           cursor = {
             follows_focus = true;
@@ -85,6 +89,11 @@
           };
         };
         window_rule = [
+          # default
+          {
+            default_scrolling_extent = 0.5;
+          }
+
           {
             match = {
               is_scratchpad = true;
@@ -92,10 +101,11 @@
             border_color_focused = "${c.mSecondary}FF";
             border_color_unfocused = "${c.mSurfaceVariant}";
           }
+
         ];
 
         keybinds = {
-          "Mod+Space" = "workspace-set-layout toggle";
+          "Mod+Shift+Backspace" = "workspace-set-layout toggle";
 
           "Mod+Return" = "spawn kitty";
 
@@ -105,6 +115,7 @@
 
           "Mod+Q" = "window-close";
 
+          # window movement
           "Mod+Left" = "window-focus-left";
           "Mod+Down" = "window-focus-or-workspace-down";
           "Mod+Up" = "window-focus-or-workspace-up";
@@ -122,6 +133,10 @@
           "Mod+Shift+K" = "window-move-or-workspace-up";
           "Mod+Shift+L" = "column-move-right";
 
+          "Mod+Comma" = "window-consume-or-expel-left";
+          "Mod+Period" = "window-consume-or-expel-right";
+
+          # function keys
           "XF86AudioRaiseVolume" = {
             allow_when_locked = true;
             action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
@@ -160,8 +175,12 @@
             action = "spawn noctalia msg brightness-down";
           };
 
-          "Mod+Comma" = "window-consume-or-expel-left";
-          "Mod+Period" = "window-consume-or-expel-right";
+          "Print" = "spawn noctalia msg screenshot-region --no-save-to-file";
+          "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen --no-save-to-file";
+          "Alt+Print" = "spawn noctalia msg screenshot-annotate --no-save-to-file";
+          "Mod+Print" = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
+
+          # window sizing
           "Mod+F" = "window-toggle-fullscreen";
           "Mod+Shift+F" = "window-toggle-maximize-to-edges";
 
@@ -172,10 +191,11 @@
           "Mod+0" = "window-set-primary-extent 0.5";
           "Mod+Shift+0" = "window-set-secondary-extent 1.0";
 
-          "Print" = "spawn noctalia msg screenshot-region --no-save-to-file";
-          "Ctrl+Print" = "spawn noctalia msg screenshot-fullscreen --no-save-to-file";
-          "Alt+Print" = "spawn noctalia msg screenshot-annotate --no-save-to-file";
-          "Mod+Print" = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
+          # scratchpads
+          "Mod+Shift+Space" = "window-move-to-scratchpad";
+          "Mod+Space" = "scratchpad-toggle";
+          "Mod+Ctrl+Space" = "window-restore-from-scratchpad";
+          "Mod+Tab" = "scratchpad-focus-next";
         };
       };
     };
