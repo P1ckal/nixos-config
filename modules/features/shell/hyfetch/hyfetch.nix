@@ -19,6 +19,7 @@
         lightness = 0.56;
         color_align.mode = "horizontal";
         backend = "fastfetch";
+        args = "--disable-linewrap";
         distro = "nixos";
         pride_month_disable = false;
       };
