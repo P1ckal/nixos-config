@@ -77,19 +77,15 @@
           # spacesForce = true; # delete spaces not declared
           spaces = {
             "Default" = {
-              id = "01445b67-c990-4477-84f5-bb0f908887b0";
               position = 2000;
-
             };
+
             "School" = {
-              id = "ba5f1efb-203f-4bee-91f4-3bd8d98ec35c";
               position = 3000;
-
             };
-            "Programming" = {
-              id = "eb3d9d90-5c2e-47d3-b7bf-24097000eae7";
-              position = 4000;
 
+            "Programming" = {
+              position = 4000;
             };
           };
 
@@ -97,7 +93,6 @@
           pinsForceAction = "remove";
           pins = {
             "Music" = {
-              id = "fdd3fd0f-b954-4e12-8b3d-1fd29b2c589b";
               url = "https://music.youtube.com";
               position = 101;
               isEssential = true;
