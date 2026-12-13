@@ -57,6 +57,15 @@
               vrr = "always";
             };
           }
+          {
+            # function key print lives on
+            settings.keybinds = {
+              "F11" = "spawn noctalia msg screenshot-region --no-save-to-file";
+              "Ctrl+F11" = "spawn noctalia msg screenshot-fullscreen --no-save-to-file";
+              "Alt+F11" = "spawn noctalia msg screenshot-annotate --no-save-to-file";
+              "Mod+F11" = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
+            };
+          }
         ];
 
         my.fish.modules = [

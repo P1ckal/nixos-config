@@ -30,6 +30,10 @@
           cursor = {
             follows_focus = true;
           };
+          focus = {
+            follows_mouse = "always";
+            follows_mouse_max_scroll = 0.0;
+          };
         };
 
         appearance = {
@@ -39,6 +43,9 @@
 
         layout = {
           gap = 4;
+          scrolling = {
+            default_extent_fraction = 0.5;
+          };
         };
 
         colors = {
@@ -89,11 +96,6 @@
           };
         };
         window_rule = [
-          # default
-          {
-            default_scrolling_extent = 0.5;
-          }
-
           {
             match = {
               is_scratchpad = true;
@@ -101,7 +103,20 @@
             border_color_focused = "${c.mSecondary}FF";
             border_color_unfocused = "${c.mSurfaceVariant}";
           }
+        ];
 
+        workspace = [
+          {
+            name = "default";
+            order = 1;
+            persistent = true;
+          }
+          {
+            name = "programming";
+            order = 2;
+            persistent = true;
+            layout.mode = "dwindle";
+          }
         ];
 
         keybinds = {
@@ -111,6 +126,7 @@
 
           "Mod+Grave" = "spawn launcher";
           "Mod+Escape" = "overview-toggle";
+          "Mod+Alt+Escape" = "overview-toggle spread";
           "Mod+Delete" = "spawn noctalia msg session lock";
 
           "Mod+Q" = "window-close";
@@ -121,8 +137,8 @@
           "Mod+Up" = "window-focus-or-workspace-up";
           "Mod+Right" = "window-focus-right";
           "Mod+H" = "window-focus-left";
-          "Mod+J" = "window-focus-down";
-          "Mod+K" = "window-focus-up";
+          "Mod+J" = "window-focus-or-workspace-down";
+          "Mod+K" = "window-focus-or-workspace-up";
           "Mod+L" = "window-focus-right";
           "Mod+Shift+Left" = "column-move-left";
           "Mod+Shift+Down" = "window-move-or-workspace-down";
@@ -192,11 +208,30 @@
           "Mod+Shift+0" = "window-set-secondary-extent 1.0";
 
           # scratchpads
-          "Mod+Shift+Space" = "window-move-to-scratchpad";
-          "Mod+Space" = "scratchpad-toggle";
-          "Mod+Ctrl+Space" = "window-restore-from-scratchpad";
-          "Mod+Tab" = "scratchpad-focus-next";
+          "Mod+Shift+1" = "window-toggle-scratchpad 1";
+          "Mod+1" = "scratchpad-toggle 1";
+          "Mod+Shift+2" = "window-toggle-scratchpad 2";
+          "Mod+2" = "scratchpad-toggle 2";
+
+          # floating windows
+          "Mod+Space" = "window-focus-switch-floating";
+          "Mod+Shift+Space" = "window-toggle-floating";
+
         };
+        scratchpad = [
+          {
+            name = "1";
+            layout = {
+              mode = "dwindle";
+            };
+          }
+          {
+            name = "2";
+            layout = {
+              mode = "dwindle";
+            };
+          }
+        ];
       };
     };
 
