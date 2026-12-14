@@ -5,6 +5,7 @@
       kitty
       noctalia
       clipboard
+      imv
     ];
 
   };
