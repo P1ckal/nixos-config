@@ -34,6 +34,7 @@
       # Config modules
       cachyos-kernel
       catppuccin-pink-cursor
+      modtap-capslock
 
       {
         my.kernel.cachyosVariant = "linuxPackages-cachyos-bore-lto-x86_64-v3";
