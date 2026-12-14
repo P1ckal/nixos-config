@@ -1,7 +1,6 @@
 { self, ... }: {
   flake.wrappers.helix =
     {
-      pkgs,
       wlib,
       ...
     }:
@@ -36,12 +35,32 @@
 
         keys = {
           normal = {
+            "w" = "move_next_sub_word_start";
+            "e" = "move_next_sub_word_end";
+            "b" = "move_prev_sub_word_start";
+
             "X" = "extend_line_above";
             "A-x" = "extend_to_line_bounds";
+
+            "C-j" = "page_down";
+            "C-k" = "page_up";
+
+            "c" = "change_selection_noyank";
+            "A-c" = "change_selection";
           };
           select = {
+            "w" = "extend_next_sub_word_start";
+            "e" = "extend_next_sub_word_end";
+            "b" = "extend_prev_sub_word_start";
+
             "X" = "extend_line_above";
             "A-x" = "extend_to_line_bounds";
+
+            "C-j" = "page_down";
+            "C-k" = "page_up";
+
+            "c" = "change_selection_noyank";
+            "A-c" = "change_selection";
           };
         };
       };
