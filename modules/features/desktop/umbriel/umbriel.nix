@@ -107,14 +107,7 @@
 
         workspace = [
           {
-            name = "default";
-            order = 1;
-            persistent = true;
-          }
-          {
-            name = "programming";
-            order = 2;
-            persistent = true;
+            index = 2;
             layout.mode = "dwindle";
           }
         ];
