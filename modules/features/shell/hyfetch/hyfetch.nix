@@ -25,6 +25,10 @@
       };
     };
 
+  flake.modules.fish.hyfetch = { ... }: {
+    shellAliases.fetch = "hyfetch";
+  };
+
   flake.nixosModules.hyfetch =
     {
       config,
@@ -44,6 +48,7 @@
 
       config = {
         environment.systemPackages = [ hyfetch ];
+        my.fish.modules = [ self.modules.fish.hyfetch ];
       };
 
     };
