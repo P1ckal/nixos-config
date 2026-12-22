@@ -14,7 +14,6 @@
       ];
       package = inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
-      # colors = palette;
       colors = config.theme.palettes.${config.theme.name};
 
       settings = lib.mapAttrsRecursive (_: lib.mkDefault) {
@@ -70,6 +69,20 @@
         };
 
         brightness.minimum_brightness = 0.01;
+
+        location = {
+          auto_locate = true;
+        };
+
+        weather = {
+          enabled = true;
+          unit = "imperial";
+          effects = false;
+        };
+
+        shell = {
+          show_location = false;
+        };
       };
     };
 
