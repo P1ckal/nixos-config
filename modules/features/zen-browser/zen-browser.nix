@@ -6,6 +6,21 @@
       profileDir = "${zen.profilesPath}/${zen.profiles.default.path}";
       fxAutoconfig = inputs.fx-autoconfig;
 
+      # Stop escape from closing PiP.
+      pipEscapeScript = ''
+        // ==UserScript==
+        // @name           PiP Escape override
+        // @include        chrome://global/content/pictureinpicture/player.xhtml
+        // ==/UserScript==
+
+        window.addEventListener("keydown", e => {
+          if (e.key !== "Escape") return;
+          if (document.fullscreenElement || document.querySelector(".panel:not(.hide)")) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }, true);
+      '';
+
       # Required setup for fx-autoconfig, passing loader into unwrapped package
       # passing policies here as well to mimic what is done by default
       zenUnwrapped =
@@ -41,6 +56,7 @@
 
       home.file = {
         "${profileDir}/chrome/utils".source = "${fxAutoconfig}/profile/chrome/utils";
+        "${profileDir}/chrome/JS/pip-escape.uc.js".text = pipEscapeScript;
       };
 
       programs.zen-browser = {
