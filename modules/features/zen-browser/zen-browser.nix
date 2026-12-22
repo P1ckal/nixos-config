@@ -1,7 +1,28 @@
 { self, inputs, ... }: {
   flake.modules.homeManager.zen-browser =
-    { config, lib, ... }:
+    { config, lib, pkgs, ... }:
     let
+      zen = config.programs.zen-browser;
+      profileDir = "${zen.profilesPath}/${zen.profiles.default.path}";
+      fxAutoconfig = inputs.fx-autoconfig;
+
+      # Required setup for fx-autoconfig, passing loader into unwrapped package
+      # passing policies here as well to mimic what is done by default
+      zenUnwrapped =
+        (inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.beta-unwrapped.override {
+          inherit (zen) policies enablePrivateDesktopEntry;
+        }).overrideAttrs
+          (old: {
+            postInstall = (old.postInstall or "") + ''
+              for libdir in "$out"/lib/zen-bin-*; do
+                chmod -R u+w "$libdir/defaults"
+                install -m 644 ${fxAutoconfig}/program/config.js "$libdir/config.js"
+                install -D -m 644 ${fxAutoconfig}/program/defaults/pref/config-prefs.js \
+                  "$libdir/defaults/pref/config-prefs.js"
+              done
+            '';
+          });
+
       palette = config.theme.palettes.${config.theme.name};
       d = palette.dark;
       l = palette.light;
@@ -18,8 +39,13 @@
         inputs.zen-browser.homeModules.beta
       ];
 
+      home.file = {
+        "${profileDir}/chrome/utils".source = "${fxAutoconfig}/profile/chrome/utils";
+      };
+
       programs.zen-browser = {
         enable = true;
+        unwrappedPackage = zenUnwrapped;
         setAsDefaultBrowser = true;
 
         policies =
@@ -42,11 +68,6 @@
               Fingerprinting = true;
             };
 
-            # extensionsettings = mkextensionsettings {
-            #   "wappalyzer@crunchlabz.com" = "wappalyzer";
-            #   "{85860b32-02a8-431a-b2b1-40fbd64c9c69}" = "github-file-icons";
-            # };
-
             "3rdparty".Extensions."uBlock0@raymondhill.net".toOverwrite = {
               # Entries matching `scheme://` are also subscribed as external lists.
               filterLists = [
@@ -61,7 +82,6 @@
                 "adguard-generic"
                 "adguard-mobile"
                 "easyprivacy"
-                "adguard-spyware-url"
               ];
               filters = [ ]; # dashboard: My filters
               trustedSiteDirectives = [ ]; # dashboard: Trusted sites

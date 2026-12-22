@@ -47,6 +47,11 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    fx-autoconfig = {
+      url = "github:MrOtherGuy/fx-autoconfig";
+      flake = false;
+    };
+
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
       # don't override nixpkgs
