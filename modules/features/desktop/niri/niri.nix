@@ -335,7 +335,7 @@
           {
             matches = [
               {
-                app-id = "zen$";
+                app-id = "zen-beta$";
                 title = "^Picture-in-Picture$";
               }
             ];

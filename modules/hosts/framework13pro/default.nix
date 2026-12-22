@@ -68,6 +68,21 @@
               "Mod+F11" = "spawn noctalia msg plugin noctalia/screen_recorder:service all toggle";
             };
           }
+          # scale pip to 16x9
+          ({ lib, ... }: {
+            settings.window_rule = lib.mkAfter [
+              {
+                match = {
+                  app_id = "zen-beta$";
+                  title = "^Picture-in-Picture$";
+                };
+                default_floating_size = {
+                  width = 0.33;
+                  height = 0.28;
+                };
+              }
+            ];
+          })
         ];
 
         my.fish.modules = [

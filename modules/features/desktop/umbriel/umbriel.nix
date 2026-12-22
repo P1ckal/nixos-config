@@ -98,6 +98,26 @@
         window_rule = [
           {
             match = {
+              app_id = "zen-beta$";
+              title = "^Picture-in-Picture$";
+            };
+            default_floating = true;
+            default_floating_size = {
+              width = 0.33;
+              height = 0.33;
+            };
+            default_position = {
+              x = 0;
+              y = 0;
+              anchor = "bottom_right";
+            };
+            default_pinned = true;
+            border_width = 0;
+            corner_radius = 0;
+            shadow = false;
+          }
+          {
+            match = {
               is_scratchpad = true;
             };
             border_color_focused = "${c.mSecondary}FF";
