@@ -257,7 +257,7 @@
     }:
     let
       base = self.packages.${pkgs.stdenv.hostPlatform.system}.umbriel;
-      umbriel = base.wrap (config.my.umbriel.modules);
+      umbriel = base.wrap ([ { theme.name = config.theme.name; } ] ++ config.my.umbriel.modules);
     in
     {
       options.my.umbriel.modules = lib.mkOption {
