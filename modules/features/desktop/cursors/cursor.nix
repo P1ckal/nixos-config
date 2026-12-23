@@ -72,6 +72,16 @@
               }
             ];
           })
+          (lib.optionalAttrs (lib.hasAttrByPath [ "my" "mango" "modules" ] options) {
+            my.mango.modules = [
+              {
+                settings = {
+                  cursor_theme = cfg.name;
+                  cursor_size = cfg.size;
+                };
+              }
+            ];
+          })
         ]
       );
     };

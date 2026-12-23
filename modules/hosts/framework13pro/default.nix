@@ -20,6 +20,7 @@
       desktop
       niri
       umbriel
+      mango
       tofi
       zen-browser
       discord
@@ -81,6 +82,39 @@
                   height = 0.28;
                 };
               }
+            ];
+          })
+        ];
+
+        my.mango.modules = [
+          {
+            # 15% of the 1920x1280 logical screen
+            keybinds.bind = {
+              "SUPER,minus" = "resizewin,-288,+0";
+              "SUPER,equal" = "resizewin,+288,+0";
+              "SUPER+SHIFT,minus" = "resizewin,+0,-192";
+              "SUPER+SHIFT,equal" = "resizewin,+0,+192";
+            };
+          }
+          {
+            settings.monitor_rule = [
+              "name:^eDP-1$,width:2880,height:1920,refresh:120,scale:1.5,vrr:1"
+            ];
+          }
+          {
+            # function key print lives on
+            keybinds.bind = {
+              "NONE,F11" = "spawn,noctalia msg screenshot-region --no-save-to-file";
+              "CTRL,F11" = "spawn,noctalia msg screenshot-fullscreen --no-save-to-file";
+              "ALT,F11" = "spawn,noctalia msg screenshot-annotate --no-save-to-file";
+              "SUPER,F11" = "spawn,noctalia msg plugin noctalia/screen_recorder:service all toggle";
+            };
+          }
+          # scale pip to 16x9
+          ({ lib, ... }: {
+            settings.window_rule = lib.mkAfter [
+              # offsets repeated so the new size is what gets placed in the corner
+              "width:0.33,height:0.28,offset_x:100,offset_y:100,app_id:zen-beta$,title:^Picture-in-Picture$"
             ];
           })
         ];
