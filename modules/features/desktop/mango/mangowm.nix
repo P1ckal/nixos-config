@@ -175,9 +175,8 @@
         scroller_focus_center = 0;
         scroller_prefer_center = 0;
         scroller_prefer_overspread = 0;
-        scroller_ignore_proportion_single = 0;
+        scroller_ignore_proportion_single = 1; # lets a lone window be resized
         scroller_default_proportion = 0.5;
-        scroller_default_proportion_single = 0.5;
         scroller_proportion_preset = "0.33333,0.5,0.66667,1.0";
         circle_layout = "scroller,dwindle";
 
