@@ -109,9 +109,9 @@
           "SUPER,space" = "focusstack,next";
 
           # tabs (mango groups)
-          "SUPER,Tab" = "groupjoin,left";
-          "SUPER+SHIFT,Tab" = "groupleave";
-          "SUPER+CTRL,Tab" = "groupfocus,next";
+          "SUPER,Tab" = "groupfocus,next";
+          "SUPER+SHIFT,Tab" = "groupjoin,up";
+          "SUPER+CTRL,Tab" = "groupleave";
 
           # layouts and scratchpads
           "SUPER+SHIFT,BackSpace" = "switch_layout";
