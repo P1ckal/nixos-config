@@ -35,11 +35,15 @@
 
       # The flake package reports version "nightly", which the wrapper reads as
       # older than 0.18 and then writes the old key names. Keep this >= 0.18.
-      package = inputs.mango.packages.${pkgs.stdenv.hostPlatform.system}.mango.overrideAttrs {
+      package = inputs.mango.packages.${pkgs.stdenv.hostPlatform.system}.mango.overrideAttrs (old: {
         version = "0.19.19";
         __intentionallyOverridingVersion = true;
-      };
-
+        # let resizewin animate tiled and scroller windows
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace src/dispatch/bind.c \
+            --replace-fail "config.animations = 0;" ";"
+        '';
+      });
       # adds mangoReloadConfig.service, which NixOS reloads when the config changes
       hotReload.enable = true;
 
