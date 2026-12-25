@@ -40,6 +40,9 @@
         __intentionallyOverridingVersion = true;
       };
 
+      # adds mangoReloadConfig.service, which NixOS reloads when the config changes
+      hotReload.enable = true;
+
       keybinds = lib.mapAttrsRecursive (_: lib.mkDefault) {
         bind = {
           "SUPER,Return" = "spawn,kitty";
@@ -148,6 +151,9 @@
 
       # lists stay at normal priority so host modules append to them
       settings = lib.mapAttrsRecursive (_: v: if lib.isList v then v else lib.mkDefault v) {
+        # the reload service only gets reloaded while it is running
+        exec_once = [ "systemctl --user start mangoReloadConfig.service" ];
+
         # input
         xkb_rules_layout = "us";
         numlock_on = 1;
@@ -283,10 +289,11 @@
           package = mango;
         };
 
-        # upstream's module doesn't register mango-session.target
+        # registers mango-session.target and mangoReloadConfig.service
         systemd.packages = [ mango ];
         # upstream's portal config points Secret at gnome-keyring
         services.gnome.gnome-keyring.enable = lib.mkDefault true;
+        # mango doesn't inherit the agent socket from the systemd user environment
         environment.extraInit = lib.mkIf config.services.gnome.gcr-ssh-agent.enable ''
           if [ -z "$SSH_AUTH_SOCK" ] && [ -n "$XDG_RUNTIME_DIR" ]; then
             export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
