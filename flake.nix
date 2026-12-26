@@ -72,6 +72,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    lunar-client = {
+      url = "github:clonidine/lunar-client-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   # Default import-tree output

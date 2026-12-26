@@ -4,6 +4,7 @@
     imports = with self.modules.homeManager; [
       prismlauncher
       waywall
+      lunarclient
     ];
   };
 
@@ -16,17 +17,12 @@
         };
         background_render = true;
       }
-      {
-        match = {
-          app_id = "Minecraft";
-        };
-        background_render = true;
-      }
     ];
   };
 
   # System side
   flake.nixosModules.minecraft = {
+    imports = with self.nixosModules; [ lunarclient ];
     home-manager.sharedModules = [ self.modules.homeManager.minecraft ];
     my.umbriel.modules = [ self.modules.umbriel.minecraft ];
   };

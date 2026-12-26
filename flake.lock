@@ -213,6 +213,26 @@
         "type": "github"
       }
     },
+    "lunar-client": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797828113,
+        "narHash": "sha256-ZZOgQHMm25wVz9JapShazkq4SPOFC+8IUCPgpnk5rGs=",
+        "owner": "clonidine",
+        "repo": "lunar-client-flake",
+        "rev": "4cb15657b4e2e5cc9694e15755bd696a48539d35",
+        "type": "github"
+      },
+      "original": {
+        "owner": "clonidine",
+        "repo": "lunar-client-flake",
+        "type": "github"
+      }
+    },
     "mango": {
       "inputs": {
         "flake-parts": "flake-parts_2",
@@ -464,6 +484,7 @@
         "fx-autoconfig": "fx-autoconfig",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "lunar-client": "lunar-client",
         "mango": "mango",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-colorizer": "nix-colorizer",
