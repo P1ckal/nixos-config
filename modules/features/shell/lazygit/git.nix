@@ -1,14 +1,5 @@
-{ ... }:
-{
-  flake.modules.homeManager.git = { ... }: {
-    programs.delta = {
-      enable = true;
-      enableGitIntegration = true;
-    };
-  };
-
-  flake.nixosModules.git = { pkgs, ... }: {
-
+{ ... }: {
+  flake.nixosModules.git = { pkgs, lib, ... }: {
     services.gnome.gnome-keyring.enable = true;
     environment.systemPackages = [ pkgs.libsecret ];
 
@@ -16,7 +7,7 @@
       enable = true;
       package = pkgs.git.override { withLibsecret = true; };
       config = {
-        core.pager = "delta";
+        core.pager = lib.getExe pkgs.delta;
 
         diff.algorithm = "histogram";
 

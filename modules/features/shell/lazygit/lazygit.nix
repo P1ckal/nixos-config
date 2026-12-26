@@ -45,7 +45,9 @@
     {
       imports = [
         config.flake.wrappers.lazygit.install
+        self.nixosModules.git
       ];
+
       wrappers.lazygit.enable = lib.mkDefault true;
 
       my.fish.modules = [ self.modules.fish.lazygit ];
