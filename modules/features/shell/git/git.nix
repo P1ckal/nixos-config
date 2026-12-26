@@ -16,25 +16,19 @@
       enable = true;
       package = pkgs.git.override { withLibsecret = true; };
       config = {
-        core = {
-          pager = "delta";
-        };
+        core.pager = "delta";
 
-        diff = {
-          algorithm = "histogram";
-        };
+        diff.algorithm = "histogram";
 
-        init = {
-          defaultBranch = "main";
-        };
+        init.defaultBranch = "main";
 
-        merge = {
-          conflictstyle = "zdiff3";
-        };
+        merge.conflictstyle = "zdiff3";
 
-        commit = {
-          verbose = "true";
-        };
+        commit.verbose = "true";
+
+        rerere.enabled = true;
+
+        branch.sort = "-committerdate";
 
         credential.helper = "libsecret";
       };
