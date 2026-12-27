@@ -24,7 +24,20 @@
         package = pkgs.lazygit;
 
         settings = lib.mapAttrs (_: lib.mkDefault) {
-
+          git = {
+            diffRenderers = [
+              {
+                name = "delta";
+                command = "${lib.getExe pkgs.delta} --{{colorScheme}} --paging=never";
+              }
+              {
+                name = "difftastic";
+                type = "extDiff";
+                command = "${lib.getExe pkgs.difftastic} --color=always --display=inline --background={{colorScheme}} --context={{diffContext}}";
+              }
+            ];
+            localBranchSortOrder = "recency";
+          };
         };
 
         flags."--use-config-file" = yaml.generate "lazygit-config.yml" config.settings;
@@ -45,7 +58,9 @@
     {
       imports = [
         config.flake.wrappers.lazygit.install
+        self.nixosModules.git
       ];
+
       wrappers.lazygit.enable = lib.mkDefault true;
 
       my.fish.modules = [ self.modules.fish.lazygit ];

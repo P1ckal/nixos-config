@@ -3,7 +3,6 @@
   flake.modules.homeManager.shell = {
     imports = with self.modules.homeManager; [
       ripgrep
-      git
     ];
   };
 
@@ -18,7 +17,6 @@
       hyfetch
       lazygit
       starship
-      git
       yazi
       zip
       zoxide
