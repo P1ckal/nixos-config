@@ -111,8 +111,10 @@
           };
 
         profiles.default = {
+          # about:config
           settings = {
             "zen.view.experimental-no-window-controls" = true;
+            "security.webauth.webauthn" = false;
           };
 
           # spacesForce = true; # delete spaces not declared
