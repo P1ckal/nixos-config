@@ -1,6 +1,11 @@
 { self, inputs, ... }: {
   flake.modules.homeManager.zen-browser =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       zen = config.programs.zen-browser;
       profileDir = "${zen.profilesPath}/${zen.profiles.default.path}";
@@ -77,7 +82,7 @@
             DisableAppUpdate = true;
             DontCheckDefaultBrowser = true;
             NoDefaultBookmarks = true;
-            EnableTrackingPrevention = {
+            EnableTrackingProtection = {
               Value = true;
               Locked = true;
               Cryptomining = true;
