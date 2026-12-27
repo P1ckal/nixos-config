@@ -21,6 +21,8 @@
 
         branch.sort = "-committerdate";
 
+        pull.ff = "only";
+
         credential.helper = "libsecret";
       };
     };
