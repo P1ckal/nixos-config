@@ -8,27 +8,17 @@
       imports = [ inputs.nix-sweep.nixosModules.default ];
 
       environment.systemPackages = [ nix-sweep ];
+      nix.gc.automatic = false;
 
       services.nix-sweep = {
         enable = true;
         interval = "Sun 03:00";
         removeOlder = "7d";
         keepMin = 5;
-        gc = false;
+        gc = true;
       };
       systemd.timers.nix-sweep.timerConfig.Persistent = true;
 
-      nix.gc = {
-        automatic = true;
-        dates = "Sun 3:30";
-        persistent = true;
-      };
-
-      nix.optimise = {
-        automatic = true;
-        dates = [ "Sun 04:00" ];
-        persistent = true;
-      };
-
+      nix.settings.auto-optimise-store = true;
     };
 }
