@@ -36,6 +36,7 @@
                 command = "${lib.getExe pkgs.difftastic} --color=always --display=inline --background={{colorScheme}} --context={{diffContext}}";
               }
             ];
+            localBranchSortOrder = "recency";
           };
         };
 
