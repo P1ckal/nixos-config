@@ -30,6 +30,7 @@
       steam
 
       # Development
+      arduino-dev
       java-dev
       nix-dev
       game-design
