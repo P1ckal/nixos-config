@@ -9,13 +9,15 @@
   flake.nixosConfigurations.framework13pro = inputs.nixpkgs.lib.nixosSystem {
     # Define modules to import
     modules = with self.nixosModules; [
-      # Install modules
+      # Base
       hostConfiguration
       hostDisk
       system
       nix-gc
       laptop
       home-manager
+
+      # Home
       shell
       desktop
       niri
@@ -26,6 +28,8 @@
       discord
       minecraft
       steam
+
+      # Development
       java-dev
       nix-dev
       game-design
