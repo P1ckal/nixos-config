@@ -206,7 +206,6 @@
         animations = 1;
         animation_duration_move = 250;
         tag_animation_direction = 0; # vertical, like niri workspaces
-        enable_hotarea = 0;
 
         # colors
         root_color = hex c.mSurface "ff";
